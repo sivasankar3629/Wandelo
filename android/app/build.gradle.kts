@@ -4,6 +4,10 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Set by .github/workflows/beta-apk.yml. Local builds leave both unset.
+val isBeta = System.getenv("WANDELO_BETA") == "true"
+val betaKeystore: String? = System.getenv("WANDELO_BETA_KEYSTORE")?.takeIf { it.isNotBlank() }
+
 android {
     namespace = "com.wandelo.wandelo"
     compileSdk = flutter.compileSdkVersion
@@ -15,7 +19,6 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.wandelo.wandelo"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -27,13 +30,29 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        // Betas install next to the real app instead of replacing it.
+        if (isBeta) applicationIdSuffix = ".beta"
+        manifestPlaceholders["appLabel"] = if (isBeta) "Wandelo Beta" else "Wandelo"
+    }
+
+    signingConfigs {
+        if (betaKeystore != null) {
+            create("beta") {
+                // The keystore file is the secret; its password is not.
+                storeFile = file(betaKeystore)
+                storePassword = "wandelo-beta"
+                keyAlias = "beta"
+                keyPassword = "wandelo-beta"
+            }
+        }
     }
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // TODO: Add the Play Store upload key before the first store release.
+            // Until then everything but betas uses the local debug key.
+            signingConfig = signingConfigs.getByName(if (betaKeystore != null) "beta" else "debug")
         }
     }
 }

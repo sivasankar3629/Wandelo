@@ -18,6 +18,26 @@ flutter analyze
 flutter test
 ```
 
+## Branches and test builds
+
+| Branch | Purpose |
+|---|---|
+| `dev` | All work happens here |
+| `beta` | Never edited directly. Pushing `dev` to it publishes a test APK |
+| `main` | Tested, releasable code |
+
+Send the current `dev` to testers:
+
+```bash
+git push origin dev:beta
+```
+
+`.github/workflows/beta-apk.yml` then analyzes, tests, builds and publishes
+the APK under Releases. The app installs as "Wandelo Beta". It is signed with
+the keystore in the `BETA_KEYSTORE_BASE64` repository secret. Without that
+secret each build gets a one-off key, and Android asks testers to uninstall the
+old beta first.
+
 ## How it is organised
 
 | Folder | What is in it |
