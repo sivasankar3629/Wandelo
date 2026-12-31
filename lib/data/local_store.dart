@@ -1,7 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Small on-device lists: saved posts and recent searches. Neither needs an
-/// account.
+/// Small on-device lists, such as recent searches.
 abstract interface class LocalStore {
   List<String> read(String key);
   Future<void> write(String key, List<String> value);

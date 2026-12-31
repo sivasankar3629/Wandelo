@@ -130,38 +130,3 @@ class TintButton extends StatelessWidget {
     ),
   );
 }
-
-/// The single gate in front of anything that needs an account. Browsing,
-/// searching and saving never call this. Replace the body once the sign-in
-/// approach is decided.
-Future<void> requireAccount(BuildContext context, {required String action}) =>
-    showModalBottomSheet<void>(
-      context: context,
-      useRootNavigator: true,
-      showDragHandle: true,
-      isScrollControlled: true,
-      backgroundColor: AppColors.background,
-      constraints: const BoxConstraints(maxWidth: 560),
-      builder: (context) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(kPageMargin, 4, kPageMargin, 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text('You need an account to $action', style: AppText.section),
-              const SizedBox(height: 8),
-              Text(
-                "Sign-in isn't ready yet. Searching, browsing and saving "
-                'work without one.',
-                style: AppText.body.copyWith(color: AppColors.textMuted),
-              ),
-              const SizedBox(height: 20),
-              TintButton(
-                label: 'Keep exploring',
-                onPressed: () => Navigator.pop(context),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );

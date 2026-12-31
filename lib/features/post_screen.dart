@@ -24,7 +24,6 @@ class PostScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   AppIconButton(
                     icon: 'back',
@@ -32,7 +31,6 @@ class PostScreen extends StatelessWidget {
                     onPressed: () =>
                         context.canPop() ? context.pop() : context.go('/'),
                   ),
-                  SaveButton(postId: id),
                 ],
               ),
             ),
@@ -147,7 +145,7 @@ class _PostBody extends StatelessWidget {
               _author(),
               const SizedBox(height: 18),
               divider,
-              _helpful(context),
+              _helpful(),
               divider,
             ],
           ),
@@ -242,53 +240,20 @@ class _PostBody extends StatelessWidget {
     ],
   );
 
-  Widget _helpful(BuildContext context) {
-    void vote() => requireAccount(context, action: 'vote on posts');
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 14),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              'Was this helpful?',
-              style: AppText.label.copyWith(fontWeight: FontWeight.w600),
-            ),
+  /// Read-only: voting needs a login.
+  Widget _helpful() => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 18),
+    child: Row(
+      children: [
+        const AppIcon('thumb_up', size: 22),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            '${post.helpfulCount} travellers found this helpful',
+            style: AppText.label,
           ),
-          const SizedBox(width: 12),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(25),
-              border: Border.all(color: AppColors.cardBorder),
-            ),
-            child: Row(
-              children: [
-                AppIconButton(
-                  icon: 'thumb_up',
-                  label: 'Helpful',
-                  size: 22,
-                  onPressed: vote,
-                ),
-                Text(
-                  '${post.helpfulCount}',
-                  semanticsLabel: '${post.helpfulCount} found this helpful',
-                  style: AppText.label.copyWith(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                AppIconButton(
-                  icon: 'thumb_down',
-                  label: 'Not helpful',
-                  size: 22,
-                  onPressed: vote,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+        ),
+      ],
+    ),
+  );
 }

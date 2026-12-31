@@ -39,9 +39,7 @@ Future<void> pumpApp(
 }
 
 void main() {
-  testWidgets('a guest searches, filters, opens a post and saves it', (
-    tester,
-  ) async {
+  testWidgets('a guest searches, filters and opens a post', (tester) async {
     final store = MemoryLocalStore();
     await pumpApp(tester, store: store);
 
@@ -71,17 +69,10 @@ void main() {
     await tester.tap(find.text('Pine Edge Guest House'));
     await tester.pumpAndSettle();
     expect(find.text('Shared by Kabir'), findsOneWidget);
-    await tester.tap(find.byTooltip('Save'));
-    await tester.pumpAndSettle();
-    expect(store.read('saved_posts'), ['chakrata-5']);
-
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     expect(find.text('3 stays'), findsOneWidget, reason: 'filter is kept');
 
-    await tester.tap(find.text('Saved'));
-    await tester.pumpAndSettle();
-    expect(find.text('Pine Edge Guest House').hitTestable(), findsOneWidget);
     expect(store.read('recent_destinations'), ['chakrata']);
   });
 
@@ -109,17 +100,34 @@ void main() {
     expect(find.text('No posts for Kanatal yet'), findsOneWidget);
   });
 
-  testWidgets('only contributing asks for an account', (tester) async {
-    await pumpApp(tester);
-    await tester.tap(find.byTooltip('Add a discovery'));
-    await tester.pumpAndSettle();
-    expect(find.text('You need an account to add a discovery'), findsOneWidget);
-  });
+  for (final location in [
+    '/',
+    '/destinations/chakrata',
+    '/destinations/kanatal',
+    '/post/chakrata-1',
+  ]) {
+    testWidgets('$location offers nothing that needs a login', (tester) async {
+      await pumpApp(tester, location: location);
+      for (final label in [
+        'Add a discovery',
+        'Save',
+        'Saved',
+        'Profile',
+        'Helpful',
+        'Not helpful',
+      ]) {
+        expect(find.text(label), findsNothing, reason: label);
+        expect(find.byTooltip(label), findsNothing, reason: label);
+      }
+    });
+  }
 
   testWidgets('unknown links show a way back', (tester) async {
     await pumpApp(tester, location: '/destinations/nowhere');
     expect(find.text('Destination not found'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
     await pumpApp(tester, location: '/post/nope');
+    expect(find.text('Post not found'), findsOneWidget);
   });
 
   testWidgets('a failed load offers a retry', (tester) async {
@@ -144,14 +152,11 @@ void main() {
     '/search?q=zzz',
     '/post/chakrata-1',
     '/post/chakrata-7',
-    '/saved',
-    '/profile',
   ]) {
     testWidgets('$location fits a small phone with large text', (tester) async {
       await pumpApp(
         tester,
         location: location,
-        store: MemoryLocalStore()..write('saved_posts', ['chakrata-1']),
         size: const Size(320, 568),
         textScale: 1.6,
       );

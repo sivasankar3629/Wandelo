@@ -50,28 +50,6 @@ final catalogueProvider = FutureProvider<Catalogue>((ref) async {
   return Catalogue(destinations, posts);
 });
 
-/// Saved post ids, newest first. Stored on the device.
-final savedPostsProvider = NotifierProvider<SavedPosts, List<String>>(
-  SavedPosts.new,
-);
-
-class SavedPosts extends Notifier<List<String>> {
-  static const _key = 'saved_posts';
-
-  @override
-  List<String> build() => ref.watch(localStoreProvider).read(_key);
-
-  void toggle(String id) {
-    state = state.contains(id)
-        ? [
-            for (final other in state)
-              if (other != id) other,
-          ]
-        : [id, ...state];
-    ref.read(localStoreProvider).write(_key, state);
-  }
-}
-
 /// Recently opened destination ids, newest first.
 final recentDestinationsProvider =
     NotifierProvider<RecentDestinations, List<String>>(RecentDestinations.new);

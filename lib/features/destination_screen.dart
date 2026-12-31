@@ -72,10 +72,9 @@ class _DestinationScreenState extends State<DestinationScreen> {
             child: MessageView(
               icon: 'place',
               title: 'No posts for ${destination.name} yet',
-              message: 'Been there? Your find would be the first.',
-              actionLabel: 'Add a discovery',
-              onAction: () =>
-                  requireAccount(context, action: 'add a discovery'),
+              message: 'Try another place for now.',
+              actionLabel: 'Explore destinations',
+              onAction: () => context.push('/destinations'),
             ),
           )
         else ...[
@@ -114,7 +113,12 @@ class _DestinationScreenState extends State<DestinationScreen> {
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(kPageMargin, 4, kPageMargin, 28),
+            padding: EdgeInsets.fromLTRB(
+              kPageMargin,
+              4,
+              kPageMargin,
+              28 + MediaQuery.paddingOf(context).bottom,
+            ),
             sliver: SliverList.separated(
               itemCount: posts.length,
               separatorBuilder: (_, _) => const SizedBox(height: 14),

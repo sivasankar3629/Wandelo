@@ -42,9 +42,9 @@ old beta first.
 
 | Folder | What is in it |
 |---|---|
-| `lib/app` | Theme tokens from Figma, routes, bottom navigation |
+| `lib/app` | Theme tokens from Figma, routes |
 | `lib/data` | Models, destination search, sample content, on-device storage |
-| `lib/state` | Riverpod providers: catalogue, saved posts, recent searches, sorting |
+| `lib/state` | Riverpod providers: catalogue, recent searches, sorting |
 | `lib/widgets` | Shared pieces: post card, search pill, covers, icons |
 | `lib/features` | One file per screen |
 
@@ -53,5 +53,6 @@ old beta first.
 - **Backend:** implement `DiscoveryRepository` and return it from
   `repositoryProvider`. All current content is invented sample data in
   `lib/data/sample_data.dart`.
-- **Sign-in:** everything that needs an account goes through `requireAccount`
-  in `lib/widgets/common.dart`. Searching, browsing and saving never call it.
+- **Sign-in:** guests can only search and read. Adding, saving, voting and
+  profiles all need a login, so none of them are in the app yet. Their icons
+  are kept in `assets/icons` for when they are.

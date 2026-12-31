@@ -1,19 +1,14 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import '../data/models.dart';
-import '../state/providers.dart';
 import 'app_icon.dart';
 
 class PostCard extends StatelessWidget {
-  const PostCard({super.key, required this.post, this.location});
+  const PostCard({super.key, required this.post});
 
   final Discovery post;
-
-  /// Shown on lists that mix destinations, such as Saved.
-  final String? location;
 
   @override
   Widget build(BuildContext context) {
@@ -36,34 +31,19 @@ class PostCard extends StatelessWidget {
           side: const BorderSide(color: AppColors.cardBorder),
         ),
         clipBehavior: Clip.antiAlias,
-        child: Stack(
-          children: [
-            InkWell(
-              onTap: () => context.push('/post/${post.id}'),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 16, 14),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppIcon(
-                      post.category.icon,
-                      size: 28,
-                      color: AppColors.primary,
-                    ),
-                    const SizedBox(width: 20),
-                    Expanded(
-                      child: _Summary(post: post, location: location),
-                    ),
-                  ],
-                ),
-              ),
+        child: InkWell(
+          onTap: () => context.push('/post/${post.id}'),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 16, 14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppIcon(post.category.icon, size: 28, color: AppColors.primary),
+                const SizedBox(width: 20),
+                Expanded(child: _Summary(post: post)),
+              ],
             ),
-            Positioned(
-              top: 0,
-              right: 0,
-              child: SaveButton(postId: post.id, size: 21),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -71,24 +51,19 @@ class PostCard extends StatelessWidget {
 }
 
 class _Summary extends StatelessWidget {
-  const _Summary({required this.post, this.location});
+  const _Summary({required this.post});
 
   final Discovery post;
-  final String? location;
 
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Padding(
-        // Keeps long titles clear of the bookmark.
-        padding: const EdgeInsets.only(right: 32),
-        child: Text(
-          post.title,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: AppText.cardTitle,
-        ),
+      Text(
+        post.title,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: AppText.cardTitle,
       ),
       const SizedBox(height: 4),
       if (post.price case final price?)
@@ -117,9 +92,7 @@ class _Summary extends StatelessWidget {
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                   TextSpan(
-                    text: location == null
-                        ? ' • ${timeAgo(post.postedAt, DateTime.now())}'
-                        : ' • $location',
+                    text: ' • ${timeAgo(post.postedAt, DateTime.now())}',
                   ),
                 ],
               ),
@@ -148,27 +121,6 @@ class _Summary extends StatelessWidget {
       ),
     ],
   );
-}
-
-/// Bookmark toggle. Works without an account.
-class SaveButton extends ConsumerWidget {
-  const SaveButton({super.key, required this.postId, this.size = 24});
-
-  final String postId;
-  final double size;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final saved = ref.watch(
-      savedPostsProvider.select((ids) => ids.contains(postId)),
-    );
-    return AppIconButton(
-      icon: saved ? 'bookmark_filled' : 'bookmark',
-      label: saved ? 'Remove from saved' : 'Save',
-      size: size,
-      onPressed: () => ref.read(savedPostsProvider.notifier).toggle(postId),
-    );
-  }
 }
 
 class PriceText extends StatelessWidget {
