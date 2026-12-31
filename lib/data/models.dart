@@ -1,16 +1,19 @@
 import 'package:flutter/foundation.dart';
 
 enum DiscoveryCategory {
-  stay('Stay', 'stay', 'stays'),
-  food('Food', 'food', 'food spots'),
-  vehicle('Vehicle', 'vehicle', 'vehicles'),
-  camping('Camping', 'camping', 'campsites'),
-  place('Place', 'place', 'places'),
-  tip('Tip', 'tip', 'tips');
+  stay('Stay', 'Stays', 'stay', 'stays'),
+  food('Food', 'Food', 'food', 'food spots'),
+  vehicle('Ride', 'Rides', 'vehicle', 'rides'),
+  camping('Camp', 'Camps', 'camping', 'camps'),
+  place('Place', 'Places', 'place', 'places'),
+  tip('Tip', 'Tips', 'tip', 'tips');
 
-  const DiscoveryCategory(this.label, this.icon, this.plural);
+  const DiscoveryCategory(this.label, this.group, this.icon, this.plural);
 
   final String label;
+
+  /// Name for all posts of this kind, e.g. on a tab.
+  final String group;
 
   /// Name of the SVG in `assets/icons`.
   final String icon;
@@ -41,13 +44,13 @@ class Destination {
 }
 
 enum PriceUnit {
-  night(' / night'),
-  day(' / day'),
-  plate(' per plate'),
-  person(' per person');
+  night('a night'),
+  day('a day'),
+  plate('a plate'),
+  person('a person');
 
-  const PriceUnit(this.suffix);
-  final String suffix;
+  const PriceUnit(this.label);
+  final String label;
 }
 
 @immutable
@@ -100,6 +103,12 @@ class Discovery {
   final int reviewCount;
   final List<Highlight> highlights;
   final bool hasContact;
+
+  /// First sentence of the description, for lists.
+  String get summary {
+    final end = description.indexOf('. ');
+    return end < 0 ? description : description.substring(0, end + 1);
+  }
 }
 
 /// Short facts shown as an icon row on the post page.

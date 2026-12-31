@@ -42,10 +42,10 @@ old beta first.
 
 | Folder | What is in it |
 |---|---|
-| `lib/app` | Theme tokens from Figma, routes |
+| `lib/app` | Theme: Figma tokens plus category colours; routes |
 | `lib/data` | Models, destination search, sample content, on-device storage |
 | `lib/state` | Riverpod providers: catalogue, recent searches, sorting |
-| `lib/widgets` | Shared pieces: post card, destination row, search pill, icons |
+| `lib/widgets` | Shared pieces: post card, colour bands, post and destination rows, icons |
 | `lib/features` | One file per screen |
 
 ## Plugging in the next pieces

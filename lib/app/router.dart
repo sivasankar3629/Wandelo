@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
+import '../data/models.dart';
+import '../features/browse_screen.dart';
 import '../features/destination_screen.dart';
 import '../features/destinations_screen.dart';
 import '../features/explore_screen.dart';
@@ -14,6 +16,20 @@ GoRouter createRouter({String initialLocation = '/'}) => GoRouter(
       path: '/',
       builder: (_, _) => const ExploreScreen(),
       routes: [
+        GoRoute(
+          path: 'browse/:category',
+          redirect: (_, state) =>
+              DiscoveryCategory.values.asNameMap().containsKey(
+                state.pathParameters['category'],
+              )
+              ? null
+              : '/',
+          builder: (_, state) => BrowseScreen(
+            category: DiscoveryCategory.values.byName(
+              state.pathParameters['category']!,
+            ),
+          ),
+        ),
         GoRoute(
           path: 'destinations',
           builder: (_, _) => const DestinationsScreen(),

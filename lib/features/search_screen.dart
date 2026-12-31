@@ -41,34 +41,37 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
-      child: PageWidth(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, kPageMargin, 8),
-              child: Row(
-                children: [
-                  AppIconButton(
-                    icon: 'back',
-                    label: 'Back',
-                    onPressed: () =>
-                        context.canPop() ? context.pop() : context.go('/'),
-                  ),
-                  const SizedBox(width: 4),
-                  Expanded(child: _field()),
-                ],
-              ),
+      child: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              pageMargin(context) - 12,
+              12,
+              pageMargin(context),
+              8,
             ),
-            Expanded(
-              child: CatalogueBuilder(
-                builder: (context, catalogue) => ValueListenableBuilder(
-                  valueListenable: _controller,
-                  builder: (_, value, _) => _results(catalogue, value.text),
+            child: Row(
+              children: [
+                AppIconButton(
+                  icon: 'back',
+                  label: 'Back',
+                  onPressed: () =>
+                      context.canPop() ? context.pop() : context.go('/'),
                 ),
+                const SizedBox(width: 4),
+                Expanded(child: _field()),
+              ],
+            ),
+          ),
+          Expanded(
+            child: CatalogueBuilder(
+              builder: (context, catalogue) => ValueListenableBuilder(
+                valueListenable: _controller,
+                builder: (_, value, _) => _results(catalogue, value.text),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     ),
   );
@@ -125,7 +128,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     Widget row(Destination d) => DestinationRow(
       destination: d,
       catalogue: catalogue,
-      padding: const EdgeInsets.symmetric(horizontal: kPageMargin, vertical: 9),
       onTap: () => _open(d),
     );
 
@@ -141,10 +143,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         padding: const EdgeInsets.symmetric(vertical: 8),
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-              kPageMargin,
+            padding: EdgeInsets.fromLTRB(
+              pageMargin(context),
               16,
-              kPageMargin,
+              pageMargin(context),
               24,
             ),
             child: Column(
@@ -203,7 +205,10 @@ class _Heading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(left: kPageMargin, right: 16),
+    padding: EdgeInsets.only(
+      left: pageMargin(context),
+      right: pageMargin(context) - 6,
+    ),
     child: ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 48),
       child: Row(

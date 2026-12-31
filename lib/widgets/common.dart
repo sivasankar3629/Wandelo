@@ -5,22 +5,6 @@ import '../app/theme.dart';
 import '../state/providers.dart';
 import 'app_icon.dart';
 
-/// Keeps phone layouts readable on tablets and the web.
-class PageWidth extends StatelessWidget {
-  const PageWidth({super.key, required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Align(
-    alignment: Alignment.topCenter,
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 560),
-      child: child,
-    ),
-  );
-}
-
 /// Loads the catalogue once and handles waiting and failure the same way on
 /// every screen.
 class CatalogueBuilder extends ConsumerWidget {
@@ -99,7 +83,61 @@ class MessageView extends StatelessWidget {
   );
 }
 
-/// The soft green button used for Contact in the design.
+/// Rounded choice used for tabs and price limits.
+class PillButton extends StatelessWidget {
+  const PillButton({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    required this.background,
+    required this.foreground,
+    this.padding = const EdgeInsets.symmetric(horizontal: 16),
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final Color background;
+  final Color foreground;
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: selected,
+    child: Material(
+      color: background,
+      borderRadius: BorderRadius.circular(30),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: Padding(
+            padding: padding,
+            child: Center(
+              widthFactor: 1,
+              heightFactor: 1,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  style: AppText.body.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: foreground,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// The soft green button for secondary actions.
 class TintButton extends StatelessWidget {
   const TintButton({super.key, required this.label, this.icon, this.onPressed});
 

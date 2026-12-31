@@ -2,7 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
-import '../widgets/app_icon.dart';
+import '../widgets/band.dart';
 import '../widgets/common.dart';
 import '../widgets/destination_row.dart';
 
@@ -11,52 +11,46 @@ class DestinationsScreen extends StatelessWidget {
   const DestinationsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: PageWidth(
-        child: CatalogueBuilder(
-          builder: (context, catalogue) => CustomScrollView(
-            slivers: [
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(16, 4, kPageMargin, 20),
-                sliver: SliverToBoxAdapter(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AppIconButton(
-                        icon: 'back',
-                        label: 'Back',
-                        onPressed: () =>
-                            context.canPop() ? context.pop() : context.go('/'),
-                      ),
-                      const Padding(
-                        padding: EdgeInsets.only(left: 12, top: 8),
-                        child: Text(
-                          'Explore destinations',
-                          style: AppText.display,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(
-                  kPageMargin,
-                  0,
-                  kPageMargin,
-                  28,
-                ),
-                sliver: SliverToBoxAdapter(
-                  child: DestinationList(
-                    catalogue: catalogue,
-                    destinations: catalogue.destinations,
-                  ),
-                ),
-              ),
-            ],
-          ),
+  Widget build(BuildContext context) => BandScaffold(
+    color: AppColors.deep,
+    body: CatalogueBuilder(
+      builder: (context, catalogue) => ListView(
+        padding: EdgeInsets.only(
+          bottom: 28 + MediaQuery.paddingOf(context).bottom,
         ),
+        children: [
+          Band(
+            color: AppColors.deep,
+            art: ridgeArt(left: pageMargin(context) + 38, top: 6),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                BandButton(
+                  icon: 'back',
+                  label: 'Back',
+                  onDeep: true,
+                  onPressed: () =>
+                      context.canPop() ? context.pop() : context.go('/'),
+                ),
+                const SizedBox(height: 20),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    'All places',
+                    style: AppText.hero.copyWith(color: Colors.white),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          for (final d in catalogue.destinations)
+            DestinationRow(
+              destination: d,
+              catalogue: catalogue,
+              onTap: () => context.push('/destinations/${d.id}'),
+            ),
+        ],
       ),
     ),
   );

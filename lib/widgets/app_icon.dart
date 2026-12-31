@@ -3,10 +3,19 @@ import 'package:material_ui/material_ui.dart';
 
 /// An SVG from `assets/icons`, exported from the Figma file.
 class AppIcon extends StatelessWidget {
-  const AppIcon(this.name, {super.key, this.size = 24, this.color});
+  const AppIcon(
+    this.name, {
+    super.key,
+    this.size = 24,
+    this.height,
+    this.color,
+  });
 
   final String name;
   final double size;
+
+  /// For artwork that isn't square.
+  final double? height;
 
   /// Null keeps the colours from the file.
   final Color? color;
@@ -15,7 +24,7 @@ class AppIcon extends StatelessWidget {
   Widget build(BuildContext context) => SvgPicture.asset(
     'assets/icons/$name.svg',
     width: size,
-    height: size,
+    height: height ?? size,
     colorFilter: switch (color) {
       final c? => ColorFilter.mode(c, BlendMode.srcIn),
       null => null,

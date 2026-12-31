@@ -77,13 +77,37 @@ void main() {
     });
   });
 
-  test('cheapest stay ignores other categories and unpriced places', () {
+  group('budget figures', () {
     final catalogue = Catalogue(
       sampleDestinations,
       sampleDiscoveries(DateTime(2026)),
     );
-    expect(catalogue.cheapestStay('chakrata'), 650);
-    expect(catalogue.cheapestStay('kanatal'), isNull);
+
+    test('cheapest bed includes tents', () {
+      expect(catalogue.cheapestBed('chakrata')!.price!.min, 650);
+      expect(catalogue.cheapestBed('chopta')!.title, 'Ridge Camp');
+      expect(catalogue.cheapestBed('kanatal'), isNull);
+    });
+    test('a day adds a bed, two mid-priced meals and a ride', () {
+      final day = catalogue.dayCost('chakrata')!;
+      expect((day.bed, day.meals, day.ride), (650, 180, 250));
+      expect(day.total, 1080);
+    });
+    test('a day is not totalled when a part is unknown', () {
+      expect(catalogue.dayCost('chopta'), isNull);
+      expect(catalogue.dayCost('munsiyari'), isNull);
+    });
+    test('prices are compared within one place, kind and unit', () {
+      final peers = catalogue.pricePeers(catalogue.post('chakrata-1')!);
+      expect([for (final p in peers) p.price!.min], [650, 800, 1100]);
+      expect(catalogue.pricePeers(catalogue.post('chakrata-4')!), isEmpty);
+    });
+    test('price limits are round and always exclude something', () {
+      expect(priceCaps([500, 650, 800, 950, 1100, 1200]), [700, 800, 1100]);
+      expect(priceCaps([30, 60, 100, 150]), [30, 60, 100]);
+      expect(priceCaps([500, 500, 500]), isEmpty);
+      expect(priceCaps([900, 1000]), isEmpty);
+    });
   });
 
   test('every sample post belongs to a destination and has a unique id', () {

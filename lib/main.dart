@@ -12,9 +12,14 @@ import 'state/providers.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(() async* {
-    yield LicenseEntryWithLineBreaks([
-      'Inter',
-    ], await rootBundle.loadString('assets/fonts/OFL.txt'));
+    for (final (font, file) in [
+      ('Inter', 'OFL.txt'),
+      ('Anek Latin', 'OFL-AnekLatin.txt'),
+    ]) {
+      yield LicenseEntryWithLineBreaks([
+        font,
+      ], await rootBundle.loadString('assets/fonts/$file'));
+    }
   });
   final store = await PrefsLocalStore.open();
   runApp(
