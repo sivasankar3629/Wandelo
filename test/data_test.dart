@@ -77,6 +77,15 @@ void main() {
     });
   });
 
+  test('cheapest stay ignores other categories and unpriced places', () {
+    final catalogue = Catalogue(
+      sampleDestinations,
+      sampleDiscoveries(DateTime(2026)),
+    );
+    expect(catalogue.cheapestStay('chakrata'), 650);
+    expect(catalogue.cheapestStay('kanatal'), isNull);
+  });
+
   test('every sample post belongs to a destination and has a unique id', () {
     final posts = sampleDiscoveries(DateTime(2026));
     final destinations = {for (final d in sampleDestinations) d.id};

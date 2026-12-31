@@ -6,10 +6,9 @@ import '../data/models.dart';
 import '../state/providers.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/common.dart';
-import '../widgets/cover.dart';
+import '../widgets/destination_row.dart';
 import '../widgets/post_card.dart';
 import '../widgets/search_pill.dart';
-import 'explore_screen.dart';
 
 class DestinationScreen extends StatefulWidget {
   const DestinationScreen({super.key, required this.id});
@@ -156,7 +155,7 @@ class _DestinationScreenState extends State<DestinationScreen> {
         ),
       ),
       Padding(
-        padding: const EdgeInsets.fromLTRB(kPageMargin, 24, kPageMargin, 18),
+        padding: const EdgeInsets.fromLTRB(kPageMargin, 24, kPageMargin, 14),
         child: Row(
           children: [
             Expanded(
@@ -187,14 +186,6 @@ class _DestinationScreenState extends State<DestinationScreen> {
           ],
         ),
       ),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: kPageMargin),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: SizedBox(height: 163, child: Cover(destination: destination)),
-        ),
-      ),
-      const SizedBox(height: 10),
     ],
   );
 }

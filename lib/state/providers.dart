@@ -30,6 +30,20 @@ class Catalogue {
       if (p.destinationId == destinationId) p,
   ];
 
+  /// Lowest nightly price of a stay, in rupees. Null when none is priced.
+  int? cheapestStay(String destinationId) {
+    int? lowest;
+    for (final p in postsIn(destinationId)) {
+      final price = p.price;
+      if (p.category != DiscoveryCategory.stay ||
+          price?.unit != PriceUnit.night) {
+        continue;
+      }
+      if (lowest == null || price!.min < lowest) lowest = price!.min;
+    }
+    return lowest;
+  }
+
   /// Destinations that have posts, busiest first.
   late final List<Destination> popular = () {
     final counts = <String, int>{};

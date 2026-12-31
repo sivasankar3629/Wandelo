@@ -3,10 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
-import '../data/models.dart';
-import '../state/providers.dart';
 import '../widgets/common.dart';
-import '../widgets/cover.dart';
+import '../widgets/destination_row.dart';
 import '../widgets/search_pill.dart';
 
 class ExploreScreen extends StatelessWidget {
@@ -56,8 +54,20 @@ class ExploreScreen extends StatelessWidget {
             ),
             const SizedBox(height: 40),
             CatalogueBuilder(
-              builder: (context, catalogue) =>
-                  _PopularDestinations(catalogue: catalogue),
+              builder: (context, catalogue) => Padding(
+                padding: const EdgeInsets.symmetric(horizontal: kPageMargin),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('Popular destinations', style: AppText.section),
+                    const SizedBox(height: 14),
+                    DestinationList(
+                      catalogue: catalogue,
+                      destinations: catalogue.popular,
+                    ),
+                  ],
+                ),
+              ),
             ),
             const SizedBox(height: 24),
             Wrap(
@@ -86,104 +96,3 @@ class ExploreScreen extends StatelessWidget {
     ),
   );
 }
-
-class _PopularDestinations extends StatelessWidget {
-  const _PopularDestinations({required this.catalogue});
-
-  final Catalogue catalogue;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      const Padding(
-        padding: EdgeInsets.symmetric(horizontal: kPageMargin),
-        child: Text('Popular destinations', style: AppText.section),
-      ),
-      const SizedBox(height: 14),
-      SizedBox(
-        height: 184,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: kPageMargin),
-          itemCount: catalogue.popular.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 12),
-          itemBuilder: (_, i) => SizedBox(
-            width: 148,
-            child: DestinationTile(
-              destination: catalogue.popular[i],
-              postCount: catalogue.postsIn(catalogue.popular[i].id).length,
-            ),
-          ),
-        ),
-      ),
-    ],
-  );
-}
-
-/// Picture tile that opens a destination.
-class DestinationTile extends StatelessWidget {
-  const DestinationTile({
-    super.key,
-    required this.destination,
-    required this.postCount,
-  });
-
-  final Destination destination;
-  final int postCount;
-
-  @override
-  Widget build(BuildContext context) => Material(
-    borderRadius: BorderRadius.circular(16),
-    clipBehavior: Clip.antiAlias,
-    color: AppColors.tint,
-    child: Stack(
-      fit: StackFit.expand,
-      children: [
-        Cover(destination: destination),
-        const DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              stops: [0.4, 1],
-              colors: [Color(0x000B1F17), Color(0xD90B1F17)],
-            ),
-          ),
-        ),
-        Positioned(
-          left: 14,
-          right: 10,
-          bottom: 12,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                destination.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.cardTitle.copyWith(color: Colors.white),
-              ),
-              Text(
-                postCountLabel(postCount),
-                style: AppText.caption.copyWith(color: Colors.white),
-              ),
-            ],
-          ),
-        ),
-        Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            onTap: () => context.push('/destinations/${destination.id}'),
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-String postCountLabel(int count) => switch (count) {
-  0 => 'No posts yet',
-  1 => '1 post',
-  _ => '$count posts',
-};

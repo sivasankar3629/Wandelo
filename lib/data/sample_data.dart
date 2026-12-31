@@ -8,43 +8,28 @@ const sampleDestinations = [
     id: 'chakrata',
     name: 'Chakrata',
     region: 'Uttarakhand',
-    scene: CoverScene.mist,
-    photo: 'assets/images/chakrata.jpg',
     aliases: ['Chakrota'],
   ),
   Destination(
     id: 'rishikesh',
     name: 'Rishikesh',
     region: 'Uttarakhand',
-    scene: CoverScene.river,
     aliases: ['Hrishikesh'],
   ),
   Destination(
     id: 'chopta',
     name: 'Chopta',
     region: 'Uttarakhand',
-    scene: CoverScene.dawn,
     aliases: ['Tungnath'],
   ),
   Destination(
     id: 'munsiyari',
     name: 'Munsiyari',
     region: 'Uttarakhand',
-    scene: CoverScene.snow,
     aliases: ['Munsyari'],
   ),
-  Destination(
-    id: 'lansdowne',
-    name: 'Lansdowne',
-    region: 'Uttarakhand',
-    scene: CoverScene.dusk,
-  ),
-  Destination(
-    id: 'kanatal',
-    name: 'Kanatal',
-    region: 'Uttarakhand',
-    scene: CoverScene.dawn,
-  ),
+  Destination(id: 'lansdowne', name: 'Lansdowne', region: 'Uttarakhand'),
+  Destination(id: 'kanatal', name: 'Kanatal', region: 'Uttarakhand'),
 ];
 
 List<Discovery> sampleDiscoveries(DateTime now) {

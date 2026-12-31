@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app/theme.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/common.dart';
-import 'explore_screen.dart';
+import '../widgets/destination_row.dart';
 
 /// Every destination, for people who don't have one in mind.
 class DestinationsScreen extends StatelessWidget {
@@ -47,21 +47,11 @@ class DestinationsScreen extends StatelessWidget {
                   kPageMargin,
                   28,
                 ),
-                sliver: SliverGrid.builder(
-                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                    maxCrossAxisExtent: 220,
-                    mainAxisExtent: 190,
-                    mainAxisSpacing: 12,
-                    crossAxisSpacing: 12,
+                sliver: SliverToBoxAdapter(
+                  child: DestinationList(
+                    catalogue: catalogue,
+                    destinations: catalogue.destinations,
                   ),
-                  itemCount: catalogue.destinations.length,
-                  itemBuilder: (_, i) {
-                    final destination = catalogue.destinations[i];
-                    return DestinationTile(
-                      destination: destination,
-                      postCount: catalogue.postsIn(destination.id).length,
-                    );
-                  },
                 ),
               ),
             ],

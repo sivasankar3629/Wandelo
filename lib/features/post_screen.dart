@@ -5,7 +5,6 @@ import '../app/theme.dart';
 import '../data/models.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/common.dart';
-import '../widgets/cover.dart';
 import '../widgets/post_card.dart';
 import 'destination_screen.dart';
 
@@ -75,12 +74,13 @@ class _PostBody extends StatelessWidget {
         bottom: 28 + MediaQuery.paddingOf(context).bottom,
       ),
       children: [
-        _hero(),
         Padding(
-          padding: const EdgeInsets.fromLTRB(kPageMargin, 18, kPageMargin, 0),
+          padding: const EdgeInsets.fromLTRB(kPageMargin, 12, kPageMargin, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Align(alignment: Alignment.centerLeft, child: _category()),
+              const SizedBox(height: 14),
               Text(post.title, style: AppText.display),
               const SizedBox(height: 8),
               LocationLine(
@@ -154,37 +154,20 @@ class _PostBody extends StatelessWidget {
     );
   }
 
-  Widget _hero() => SizedBox(
-    height: 238,
-    child: Stack(
+  Widget _category() => Container(
+    padding: const EdgeInsets.fromLTRB(12, 7, 16, 7),
+    decoration: BoxDecoration(
+      color: AppColors.tint,
+      borderRadius: BorderRadius.circular(18),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Positioned.fill(
-          bottom: 22,
-          child: ClipRRect(
-            borderRadius: const BorderRadius.only(
-              bottomLeft: Radius.circular(24),
-            ),
-            child: Cover(destination: destination, seed: post.id.hashCode % 97),
-          ),
-        ),
-        Positioned(
-          left: 24,
-          bottom: 0,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-            decoration: BoxDecoration(
-              color: AppColors.tint,
-              borderRadius: BorderRadius.circular(23),
-              border: Border.all(color: AppColors.background, width: 2),
-            ),
-            child: Text(
-              post.category.label,
-              style: AppText.section.copyWith(
-                height: 22 / 17,
-                color: AppColors.onTint,
-              ),
-            ),
-          ),
+        AppIcon(post.category.icon, size: 20, color: AppColors.primary),
+        const SizedBox(width: 8),
+        Text(
+          post.category.label,
+          style: AppText.label.copyWith(color: AppColors.onTint),
         ),
       ],
     ),

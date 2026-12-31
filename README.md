@@ -45,7 +45,7 @@ old beta first.
 | `lib/app` | Theme tokens from Figma, routes |
 | `lib/data` | Models, destination search, sample content, on-device storage |
 | `lib/state` | Riverpod providers: catalogue, recent searches, sorting |
-| `lib/widgets` | Shared pieces: post card, search pill, covers, icons |
+| `lib/widgets` | Shared pieces: post card, destination row, search pill, icons |
 | `lib/features` | One file per screen |
 
 ## Plugging in the next pieces

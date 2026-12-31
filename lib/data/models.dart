@@ -27,8 +27,6 @@ class Destination {
     required this.id,
     required this.name,
     required this.region,
-    required this.scene,
-    this.photo,
     this.aliases = const [],
   });
 
@@ -38,16 +36,9 @@ class Destination {
   /// State, e.g. "Uttarakhand".
   final String region;
 
-  /// Used to paint a cover when there is no [photo].
-  final CoverScene scene;
-  final String? photo;
-
   /// Other spellings people search for.
   final List<String> aliases;
 }
-
-/// Mood of an illustrated cover.
-enum CoverScene { mist, dawn, dusk, snow, river }
 
 enum PriceUnit {
   night(' / night'),

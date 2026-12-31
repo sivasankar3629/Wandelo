@@ -8,9 +8,8 @@ import '../data/models.dart';
 import '../state/providers.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/common.dart';
-import '../widgets/cover.dart';
+import '../widgets/destination_row.dart';
 import '../widgets/search_pill.dart';
-import 'explore_screen.dart';
 
 class SearchScreen extends ConsumerStatefulWidget {
   const SearchScreen({super.key, this.initialQuery = ''});
@@ -123,9 +122,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   );
 
   Widget _results(Catalogue catalogue, String query) {
-    Widget row(Destination d) => _DestinationRow(
+    Widget row(Destination d) => DestinationRow(
       destination: d,
-      postCount: catalogue.postsIn(d.id).length,
+      catalogue: catalogue,
+      padding: const EdgeInsets.symmetric(horizontal: kPageMargin, vertical: 9),
       onTap: () => _open(d),
     );
 
@@ -210,62 +210,6 @@ class _Heading extends StatelessWidget {
         children: [
           Expanded(child: Text(title, style: AppText.section)),
           ?trailing,
-        ],
-      ),
-    ),
-  );
-}
-
-class _DestinationRow extends StatelessWidget {
-  const _DestinationRow({
-    required this.destination,
-    required this.postCount,
-    required this.onTap,
-  });
-
-  final Destination destination;
-  final int postCount;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: kPageMargin, vertical: 9),
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: SizedBox.square(
-              dimension: 52,
-              child: Cover(destination: destination),
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(destination.name, style: AppText.cardTitle),
-                const SizedBox(height: 2),
-                Text(
-                  destination.region,
-                  style: AppText.caption.copyWith(
-                    fontSize: 13,
-                    color: AppColors.textMuted,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 12),
-          Text(
-            postCountLabel(postCount),
-            style: AppText.caption.copyWith(
-              fontSize: 13,
-              color: AppColors.textMuted,
-            ),
-          ),
         ],
       ),
     ),

@@ -25,7 +25,6 @@ flutter:
 
   assets:
     - assets/icons/
-    - assets/images/
     - assets/fonts/OFL.txt
 
   fonts:
